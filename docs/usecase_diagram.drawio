@@ -1,0 +1,83 @@
+<mxfile host="app.diagrams.net" modified="2026-11-19" agent="Claude" version="21.0.0" type="device">
+  <diagram id="uc1" name="Use Case Diagram">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <!-- System Boundary -->
+        <mxCell id="2" value="Sistem Pemesanan Travel &quot;Tripin&quot;" style="shape=umlFrame;whiteSpace=wrap;html=1;width=280;height=25;boundedLbl=1;verticalAlign=top;align=center;spacingTop=5;fontSize=14;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="200" y="30" width="700" height="700" as="geometry"/>
+        </mxCell>
+        <!-- Actors -->
+        <mxCell id="actor1" value="Admin" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="340" width="40" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="actor2" value="Petugas Loket" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="340" width="40" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="actor3" value="Pemilik" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="100" width="40" height="60" as="geometry"/>
+        </mxCell>
+        <!-- Use Cases -->
+        <mxCell id="uc_login" value="Login" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#fff;strokeColor=#2C5F8A;" vertex="1" parent="1">
+          <mxGeometry x="430" y="60" width="140" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_pengguna" value="Kelola Data&#xa;Pengguna" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#fff;strokeColor=#2C5F8A;" vertex="1" parent="1">
+          <mxGeometry x="280" y="160" width="140" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_rute" value="Kelola Data&#xa;Rute" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#fff;strokeColor=#2C5F8A;" vertex="1" parent="1">
+          <mxGeometry x="280" y="260" width="140" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_armada" value="Kelola Data&#xa;Armada" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#fff;strokeColor=#2C5F8A;" vertex="1" parent="1">
+          <mxGeometry x="280" y="360" width="140" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_sopir" value="Kelola Data&#xa;Sopir" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#fff;strokeColor=#2C5F8A;" vertex="1" parent="1">
+          <mxGeometry x="280" y="460" width="140" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_pelanggan" value="Kelola Data&#xa;Pelanggan" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#fff;strokeColor=#2C5F8A;" vertex="1" parent="1">
+          <mxGeometry x="560" y="160" width="140" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_jadwal" value="Kelola Data&#xa;Jadwal" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#fff;strokeColor=#2C5F8A;" vertex="1" parent="1">
+          <mxGeometry x="560" y="260" width="140" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_pesan" value="Pesan Tiket" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#fff;strokeColor=#2C5F8A;" vertex="1" parent="1">
+          <mxGeometry x="560" y="360" width="140" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_batal" value="Batalkan&#xa;Pemesanan" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#fff;strokeColor=#2C5F8A;" vertex="1" parent="1">
+          <mxGeometry x="560" y="460" width="140" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_cetak" value="Cetak Tiket" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#fff;strokeColor=#2C5F8A;" vertex="1" parent="1">
+          <mxGeometry x="740" y="360" width="130" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_validasi" value="Validasi&#xa;Ketersediaan Kursi" style="ellipse;whiteSpace=wrap;html=1;fontSize=10;fontStyle=1;fillColor=#fff;strokeColor=#2C5F8A;" vertex="1" parent="1">
+          <mxGeometry x="460" y="540" width="140" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_lap_pesan" value="Lihat Laporan&#xa;Pemesanan" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#fff;strokeColor=#2C5F8A;" vertex="1" parent="1">
+          <mxGeometry x="700" y="100" width="140" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_lap_pendapatan" value="Lihat Laporan&#xa;Pendapatan" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#fff;strokeColor=#2C5F8A;" vertex="1" parent="1">
+          <mxGeometry x="700" y="200" width="140" height="60" as="geometry"/>
+        </mxCell>
+        <!-- Admin associations -->
+        <mxCell id="e1" style="endArrow=none;" edge="1" source="actor1" target="uc_login" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" style="endArrow=none;" edge="1" source="actor1" target="uc_pengguna" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" style="endArrow=none;" edge="1" source="actor1" target="uc_rute" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" style="endArrow=none;" edge="1" source="actor1" target="uc_armada" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" style="endArrow=none;" edge="1" source="actor1" target="uc_sopir" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <!-- Petugas associations -->
+        <mxCell id="e6" style="endArrow=none;" edge="1" source="actor2" target="uc_login" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" style="endArrow=none;" edge="1" source="actor2" target="uc_pelanggan" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" style="endArrow=none;" edge="1" source="actor2" target="uc_jadwal" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" style="endArrow=none;" edge="1" source="actor2" target="uc_pesan" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e10" style="endArrow=none;" edge="1" source="actor2" target="uc_batal" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e11" style="endArrow=none;" edge="1" source="actor2" target="uc_cetak" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <!-- Pemilik associations -->
+        <mxCell id="e12" style="endArrow=none;" edge="1" source="actor3" target="uc_login" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e13" style="endArrow=none;" edge="1" source="actor3" target="uc_lap_pesan" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e14" style="endArrow=none;" edge="1" source="actor3" target="uc_lap_pendapatan" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <!-- Include: Pesan Tiket includes Validasi Ketersediaan Kursi -->
+        <mxCell id="e_include" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endSize=12;dashed=1;html=1;fontSize=10;fontStyle=2;" edge="1" source="uc_pesan" target="uc_validasi" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
