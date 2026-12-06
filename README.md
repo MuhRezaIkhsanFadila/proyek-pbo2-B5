@@ -58,9 +58,15 @@ Setiap anggota membuat commit sendiri dari akunnya dengan pesan yang jelas (cont
 
 ## Deklarasi Penggunaan AI
 
-Alat: Claude (Anthropic). Keperluan: membantu menyusun kerangka proyek Maven, kode contoh master Rute (model, DAO, DAO memori, controller, panel), menyusun class diagram domain, class diagram lapisan, dan package diagram, serta mengisi bagian 8 sampai 11 dokumen desain. Seluruh hasil ditinjau dan dijalankan oleh anggota kelompok sebelum dikumpulkan.
+Alat: Claude (Anthropic), melalui Claude Code. Keperluan:
 
-(Anggota kelompok: ubah pernyataan ini bila penggunaannya berbeda dari yang sebenarnya.)
+1. Menyusun kerangka proyek Maven (FlatLaf) dan kode contoh master Rute (model, DAO, DAO memori, controller, panel) sebagai pola bagi master lain.
+2. Menyusun class diagram domain, class diagram lapisan, dan package diagram.
+3. Membantu mengisi bagian 8 sampai 11 Dokumen Kebutuhan dan Desain.
+4. Memasang tab Master Armada di `MainApp`, menambahkan atribut `jenisKendaraan` pada `Armada` agar sesuai diagram dan rancangan database, serta menyelaraskan class diagram lapisan dan Gambar 8.2 dengan kode master Armada.
+5. Memeriksa kesesuaian diagram dengan kode dan menguji alur tambah, ubah, hapus, dan cari master Armada.
+
+Seluruh hasil ditinjau, dijalankan, dan disetujui oleh anggota kelompok sebelum dikumpulkan.
 
 ## Dokumen
 
