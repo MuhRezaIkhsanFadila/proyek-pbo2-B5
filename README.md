@@ -18,7 +18,7 @@ Tripin adalah aplikasi desktop (Java Swing, FlatLaf, MySQL pada tahap akhir) unt
 | Checkpoint | Isi | Status |
 |-----------|-----|--------|
 | 1 | Dokumen kebutuhan, use case, skenario, activity diagram | Selesai |
-| 2 | Proyek Maven, class diagram, struktur paket, halaman master dengan DAO di memori | Dikerjakan |
+| 2 | Proyek Maven, class diagram, struktur paket, halaman master Rute dan Armada dengan DAO di memori | Selesai |
 
 ## Cara Menjalankan
 
@@ -39,7 +39,7 @@ src/main/java/tripin/
   dao/          interface DAO (RuteDAO, ArmadaDAO, ...)
   dao/memori/   implementasi DAO di memori (tahap ini)
   controller/   penghubung view dan DAO, tempat validasi input
-  view/         halaman Swing berupa JPanel Form NetBeans (pasangan .java dan .form), mis. RutePanel
+  view/         halaman Swing: RutePanel (JPanel Form NetBeans, .java + .form), ArmadaPanel (kode Swing tanpa .form)
 docs/           dokumen desain (PDF/docx) dan diagram (.drawio dan .png)
 ```
 
@@ -49,10 +49,10 @@ Aturan lapisan: view hanya mengenal controller, controller hanya mengenal interf
 
 | Anggota | Tugas | Berkas |
 |---------|-------|--------|
-| 1 (Reza) | Kerangka Maven, FlatLaf, `MainApp`, alur lengkap Rute (contoh pola untuk yang lain) | `pom.xml`, `app/`, semua kelas `Rute*` |
+| 1 (Reza) | Kerangka Maven, FlatLaf, `MainApp`, alur lengkap Rute (contoh pola), memasang tab Armada di `MainApp`, README, unggah ke e-learning | `pom.xml`, `app/`, semua kelas `Rute*`, `README.md` |
 | 2 (Dian) | Model dan DAO master Armada, mengikuti pola Rute | `model/Armada.java`, `dao/ArmadaDAO.java`, `dao/memori/ArmadaDAOMemori.java` |
-| 3 (Verly) | Controller dan halaman master Armada, lalu pasang tab di `MainApp` | `controller/ArmadaController.java`, `view/ArmadaPanel.java` |
-| 4 (Ariefa) | Memeriksa dokumen PDF dan diagram, melengkapi README, unggah ke e-learning | `docs/`, `README.md` |
+| 3 (Verly) | Tidak ada kontribusi pada Checkpoint 2 | - |
+| 4 (Ariefa) | Halaman dan controller master Armada | `view/ArmadaPanel.java`, `controller/ArmadaController.java` |
 
 Setiap anggota membuat commit sendiri dari akunnya dengan pesan yang jelas (contoh: `Tambah model Armada`).
 

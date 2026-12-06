@@ -4,9 +4,13 @@ import com.formdev.flatlaf.FlatLightLaf;
 import javax.swing.JFrame;
 import javax.swing.JTabbedPane;
 import javax.swing.SwingUtilities;
+import tripin.controller.ArmadaController;
 import tripin.controller.RuteController;
+import tripin.dao.ArmadaDAO;
 import tripin.dao.RuteDAO;
+import tripin.dao.memori.ArmadaDAOMemori;
 import tripin.dao.memori.RuteDAOMemori;
+import tripin.view.ArmadaPanel;
 import tripin.view.RutePanel;
 
 /** Titik masuk aplikasi: memasang FlatLaf, lalu merangkai view, controller, dan DAO. */
@@ -26,7 +30,12 @@ public class MainApp {
         ruteController.muatData();
         tab.addTab("Master Rute", rutePanel);
 
-        // TODO (anggota 2): tambahkan tab "Master Armada" dengan pola yang sama seperti Rute di atas.
+        // Master Armada: pola yang sama dengan Rute
+        ArmadaDAO armadaDao = new ArmadaDAOMemori();
+        ArmadaPanel armadaPanel = new ArmadaPanel();
+        ArmadaController armadaController = new ArmadaController(armadaDao, armadaPanel);
+        armadaController.muatData();
+        tab.addTab("Master Armada", armadaPanel);
 
         JFrame frame = new JFrame("Tripin - Pemesanan Tiket Travel");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
