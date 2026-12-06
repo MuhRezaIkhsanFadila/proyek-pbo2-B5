@@ -6,35 +6,35 @@ public class Armada {
     public static final String STATUS_PERBAIKAN = "Perbaikan";
 
     private int idArmada;
-    private String nomorPolisi;
-    private int jumlahKursi;
-    private String status;
+    private String noPolisi;
+    private int kapasitasKursi;
+    private String statusArmada;
 
     public Armada() {
-        this.status = STATUS_AKTIF;
+        this.statusArmada = STATUS_AKTIF;
     }
 
-    public Armada(int idArmada, String nomorPolisi, int jumlahKursi, String status) {
+    public Armada(int idArmada, String noPolisi, int kapasitasKursi, String statusArmada) {
         this.idArmada = idArmada;
-        this.nomorPolisi = nomorPolisi;
-        this.jumlahKursi = jumlahKursi;
-        this.status = status;
+        this.noPolisi = noPolisi;
+        this.kapasitasKursi = kapasitasKursi;
+        this.statusArmada = statusArmada;
     }
 
     public int getIdArmada() { return idArmada; }
     public void setIdArmada(int idArmada) { this.idArmada = idArmada; }
 
-    public String getNomorPolisi() { return nomorPolisi; }
-    public void setNomorPolisi(String nomorPolisi) { this.nomorPolisi = nomorPolisi; }
+    public String getNoPolisi() { return noPolisi; }
+    public void setNoPolisi(String noPolisi) { this.noPolisi = noPolisi; }
 
-    public int getJumlahKursi() { return jumlahKursi; }
-    public void setJumlahKursi(int jumlahKursi) { this.jumlahKursi = jumlahKursi; }
+    public int getKapasitasKursi() { return kapasitasKursi; }
+    public void setKapasitasKursi(int kapasitasKursi) { this.kapasitasKursi = kapasitasKursi; }
 
-    public String getStatus() { return status; }
-    public void setStatus(String status) { this.status = status; }
+    public String getStatusArmada() { return statusArmada; }
+    public void setStatusArmada(String statusArmada) { this.statusArmada = statusArmada; }
 
     @Override
     public String toString() {
-        return nomorPolisi + " (" + jumlahKursi + " kursi)";
+        return noPolisi + " (" + kapasitasKursi + " kursi)";
     }
 }
