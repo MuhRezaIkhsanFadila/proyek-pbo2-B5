@@ -1,0 +1,53 @@
+package tripin.dao.memori;
+
+import java.util.ArrayList;
+import java.util.List;
+import tripin.dao.ArmadaDAO;
+import tripin.model.Armada;
+
+/** Implementasi sementara ArmadaDAO: data disimpan di memori (hilang saat aplikasi ditutup). */
+public class ArmadaDAOMemori implements ArmadaDAO {
+    private final List<Armada> data = new ArrayList<>();
+    private int idBerikut = 1;
+
+    public ArmadaDAOMemori() {
+        // Data contoh agar tabel tidak kosong saat pertama dijalankan.
+        tambah(new Armada(0, "DA 1234 AB", 7, Armada.STATUS_AKTIF));
+        tambah(new Armada(0, "DA 5678 CD", 10, Armada.STATUS_AKTIF));
+        tambah(new Armada(0, "DA 9012 EF", 7, Armada.STATUS_PERBAIKAN));
+    }
+
+    @Override
+    public void tambah(Armada armada) {
+        armada.setIdArmada(idBerikut++);
+        data.add(armada);
+    }
+
+    @Override
+    public void ubah(Armada armada) {
+        for (int i = 0; i < data.size(); i++) {
+            if (data.get(i).getIdArmada() == armada.getIdArmada()) {
+                data.set(i, armada);
+                return;
+            }
+        }
+    }
+
+    @Override
+    public void hapus(int idArmada) {
+        data.removeIf(a -> a.getIdArmada() == idArmada);
+    }
+
+    @Override
+    public Armada cariById(int idArmada) {
+        for (Armada a : data) {
+            if (a.getIdArmada() == idArmada) return a;
+        }
+        return null;
+    }
+
+    @Override
+    public List<Armada> semua() {
+        return new ArrayList<>(data);
+    }
+}
