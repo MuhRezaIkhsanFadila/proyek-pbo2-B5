@@ -7,6 +7,7 @@ public class Armada {
 
     private int idArmada;
     private String noPolisi;
+    private String jenisKendaraan;
     private int kapasitasKursi;
     private String statusArmada;
 
@@ -14,9 +15,10 @@ public class Armada {
         this.statusArmada = STATUS_AKTIF;
     }
 
-    public Armada(int idArmada, String noPolisi, int kapasitasKursi, String statusArmada) {
+    public Armada(int idArmada, String noPolisi, String jenisKendaraan, int kapasitasKursi, String statusArmada) {
         this.idArmada = idArmada;
         this.noPolisi = noPolisi;
+        this.jenisKendaraan = jenisKendaraan;
         this.kapasitasKursi = kapasitasKursi;
         this.statusArmada = statusArmada;
     }
@@ -26,6 +28,9 @@ public class Armada {
 
     public String getNoPolisi() { return noPolisi; }
     public void setNoPolisi(String noPolisi) { this.noPolisi = noPolisi; }
+
+    public String getJenisKendaraan() { return jenisKendaraan; }
+    public void setJenisKendaraan(String jenisKendaraan) { this.jenisKendaraan = jenisKendaraan; }
 
     public int getKapasitasKursi() { return kapasitasKursi; }
     public void setKapasitasKursi(int kapasitasKursi) { this.kapasitasKursi = kapasitasKursi; }

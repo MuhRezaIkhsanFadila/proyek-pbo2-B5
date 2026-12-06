@@ -29,7 +29,7 @@ public class ArmadaPanel extends JPanel {
 
     public interface Listener {
         void onCari(String kataKunci);
-        void onSimpan(int id, String nomorPolisi, int jumlahKursi, String status);
+        void onSimpan(int id, String nomorPolisi, String jenisKendaraan, int jumlahKursi, String status);
         void onHapus(int id);
     }
 
@@ -39,6 +39,7 @@ public class ArmadaPanel extends JPanel {
     private final JTextField tfCari = new JTextField(20);
     private final JTable tabel;
     private final JTextField tfNomorPolisi = new JTextField(18);
+    private final JTextField tfJenisKendaraan = new JTextField(18);
     private final JTextField tfJumlahKursi = new JTextField(8);
     private final JComboBox<String> cbStatus = new JComboBox<>(new String[]{"Pilih status", "Aktif", "Perbaikan"});
     private final JButton btnBaru = new JButton("Baru");
@@ -56,7 +57,7 @@ public class ArmadaPanel extends JPanel {
 
         tabel = new JTable(new DefaultTableModel(
                 new Object[][]{},
-                new String[]{"ID", "Nomor Polisi", "Jumlah Kursi", "Status"}) {
+                new String[]{"ID", "Nomor Polisi", "Jenis Kendaraan", "Jumlah Kursi", "Status"}) {
             @Override
             public boolean isCellEditable(int row, int column) {
                 return false;
@@ -76,8 +77,9 @@ public class ArmadaPanel extends JPanel {
         c.fill = GridBagConstraints.HORIZONTAL;
 
         tambahIsian(panelIsian, c, 0, "Nomor Polisi", tfNomorPolisi);
-        tambahIsian(panelIsian, c, 1, "Jumlah Kursi", tfJumlahKursi);
-        tambahIsian(panelIsian, c, 2, "Status", cbStatus);
+        tambahIsian(panelIsian, c, 1, "Jenis Kendaraan", tfJenisKendaraan);
+        tambahIsian(panelIsian, c, 2, "Jumlah Kursi", tfJumlahKursi);
+        tambahIsian(panelIsian, c, 3, "Status", cbStatus);
         panelBawah.add(panelIsian, BorderLayout.CENTER);
 
         JPanel panelTombol = new JPanel(new FlowLayout(FlowLayout.RIGHT));
@@ -105,12 +107,18 @@ public class ArmadaPanel extends JPanel {
 
         btnSimpan.addActionListener(e -> {
             String nomorPolisi = tfNomorPolisi.getText().trim();
+            String jenisKendaraan = tfJenisKendaraan.getText().trim();
             String kursiText = tfJumlahKursi.getText().trim();
             Object statusDipilih = cbStatus.getSelectedItem();
 
             if (nomorPolisi.isEmpty()) {
                 tampilkanPesan("Nomor polisi wajib diisi.");
                 tfNomorPolisi.requestFocusInWindow();
+                return;
+            }
+            if (jenisKendaraan.isEmpty()) {
+                tampilkanPesan("Jenis kendaraan wajib diisi.");
+                tfJenisKendaraan.requestFocusInWindow();
                 return;
             }
             if (kursiText.isEmpty()) {
@@ -138,7 +146,7 @@ public class ArmadaPanel extends JPanel {
                 return;
             }
             if (listener != null) {
-                listener.onSimpan(idTerpilih, nomorPolisi, jumlahKursi, statusDipilih.toString());
+                listener.onSimpan(idTerpilih, nomorPolisi, jenisKendaraan, jumlahKursi, statusDipilih.toString());
             } else {
                 tampilkanPesan("Tampilan siap. Menunggu Controller dan DAO Armada untuk menyimpan data.");
             }
@@ -174,24 +182,25 @@ public class ArmadaPanel extends JPanel {
         this.listener = listener;
     }
 
-    /** Data baris: [id, nomorPolisi, jumlahKursi, status]. */
+    /** Data baris: [id, nomorPolisi, jenisKendaraan, jumlahKursi, status]. */
     public void tampilkanData(List<Object[]> daftar) {
         DefaultTableModel model = (DefaultTableModel) tabel.getModel();
         model.setRowCount(0);
         for (Object[] baris : daftar) model.addRow(baris);
     }
 
-    public void tambahBaris(Object id, String nomorPolisi, int jumlahKursi, String status) {
+    public void tambahBaris(Object id, String nomorPolisi, String jenisKendaraan, int jumlahKursi, String status) {
         ((DefaultTableModel) tabel.getModel()).addRow(
-                new Object[]{id, nomorPolisi, jumlahKursi, status});
+                new Object[]{id, nomorPolisi, jenisKendaraan, jumlahKursi, status});
     }
 
     private void isiFormDariBaris(int baris) {
         if (baris < 0) return;
         idTerpilih = Integer.parseInt(tabel.getValueAt(baris, 0).toString());
         tfNomorPolisi.setText(tabel.getValueAt(baris, 1).toString());
-        tfJumlahKursi.setText(tabel.getValueAt(baris, 2).toString());
-        cbStatus.setSelectedItem(tabel.getValueAt(baris, 3).toString());
+        tfJenisKendaraan.setText(tabel.getValueAt(baris, 2).toString());
+        tfJumlahKursi.setText(tabel.getValueAt(baris, 3).toString());
+        cbStatus.setSelectedItem(tabel.getValueAt(baris, 4).toString());
     }
 
     public int getIdTerpilih() {
@@ -201,6 +210,7 @@ public class ArmadaPanel extends JPanel {
     public void kosongkanForm() {
         idTerpilih = 0;
         tfNomorPolisi.setText("");
+        tfJenisKendaraan.setText("");
         tfJumlahKursi.setText("");
         cbStatus.setSelectedIndex(0);
         tabel.clearSelection();

@@ -12,9 +12,9 @@ public class ArmadaDAOMemori implements ArmadaDAO {
 
     public ArmadaDAOMemori() {
         // Data contoh agar tabel tidak kosong saat pertama dijalankan.
-        tambah(new Armada(0, "DA 1234 AB", 7, Armada.STATUS_AKTIF));
-        tambah(new Armada(0, "DA 5678 CD", 10, Armada.STATUS_AKTIF));
-        tambah(new Armada(0, "DA 9012 EF", 7, Armada.STATUS_PERBAIKAN));
+        tambah(new Armada(0, "DA 1234 AB", "Toyota Avanza", 7, Armada.STATUS_AKTIF));
+        tambah(new Armada(0, "DA 5678 CD", "Toyota HiAce", 10, Armada.STATUS_AKTIF));
+        tambah(new Armada(0, "DA 9012 EF", "Daihatsu Xenia", 7, Armada.STATUS_PERBAIKAN));
     }
 
     @Override

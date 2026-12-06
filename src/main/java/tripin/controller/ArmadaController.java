@@ -43,8 +43,9 @@ public class ArmadaController implements ArmadaPanel.Listener {
 
     /** Menambah armada baru (id = 0) atau mengubah armada yang sudah ada. */
     @Override
-    public void onSimpan(int id, String nomorPolisi, int jumlahKursi, String status) {
-        Armada armada = new Armada(id, rapikan(nomorPolisi), jumlahKursi, status);
+    public void onSimpan(int id, String nomorPolisi, String jenisKendaraan, int jumlahKursi, String status) {
+        String jenis = jenisKendaraan == null ? "" : jenisKendaraan.trim();
+        Armada armada = new Armada(id, rapikan(nomorPolisi), jenis, jumlahKursi, status);
 
         String galat = validasi(armada);
         if (galat != null) {
@@ -76,6 +77,9 @@ public class ArmadaController implements ArmadaPanel.Listener {
         }
         if (nomorPolisiSudahAda(a)) {
             return "Nomor polisi sudah terdaftar.";
+        }
+        if (a.getJenisKendaraan().isBlank()) {
+            return "Jenis kendaraan wajib diisi.";
         }
         if (a.getKapasitasKursi() <= 0) {
             return "Jumlah kursi harus lebih dari 0.";
@@ -109,12 +113,12 @@ public class ArmadaController implements ArmadaPanel.Listener {
         return nopol == null ? "" : nopol.replaceAll("\\s+", "").toUpperCase();
     }
 
-    /** Ubah List<Armada> ke baris tabel ArmadaPanel: [id, nopol, kursi, status]. */
+    /** Ubah List<Armada> ke baris tabel ArmadaPanel: [id, nopol, jenis, kursi, status]. */
     private void tampilkan(List<Armada> daftar) {
         List<Object[]> baris = new ArrayList<>();
         for (Armada a : daftar) {
             baris.add(new Object[]{
-                a.getIdArmada(), a.getNoPolisi(), a.getKapasitasKursi(), a.getStatusArmada()
+                a.getIdArmada(), a.getNoPolisi(), a.getJenisKendaraan(), a.getKapasitasKursi(), a.getStatusArmada()
             });
         }
         view.tampilkanData(baris);
