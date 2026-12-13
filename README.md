@@ -49,7 +49,7 @@ src/main/java/tripin/
   dao/memori/   implementasi DAO di memori (untuk pengujian)
   config/       Database (satu-satunya tempat yang membuka koneksi)
   controller/   penghubung view dan DAO, tempat validasi input
-  view/         halaman Swing: RutePanel (JPanel Form NetBeans, .java + .form), ArmadaPanel (kode Swing tanpa .form)
+  view/         halaman Swing: RutePanel dan ArmadaPanel (JPanel Form NetBeans, .java + .form)
 database/       skrip SQL (tripin.sql)
 docs/           dokumen desain (PDF/docx) dan diagram (.drawio dan .png)
 ```
@@ -71,9 +71,9 @@ Setiap anggota membuat commit sendiri dari akunnya dengan pesan yang jelas (cont
 
 | Anggota | Tugas | Berkas |
 |---------|-------|--------|
-| 1 (Reza) | Fondasi database: skrip SQL, `Database`, `DataAksesException`, `config.example.properties`, `.gitignore`, dependency MySQL, `RuteDAOJdbc`, penyesuaian interface DAO dan `MainApp`; README, video demo, pengumpulan | `database/`, `config/`, `dao/jdbc/RuteDAOJdbc.java`, `pom.xml`, `app/MainApp.java` |
+| 1 (Reza) | Fondasi database: skrip SQL, `Database`, `DataAksesException`, `config.example.properties`, `.gitignore`, dependency MySQL, `RuteDAOJdbc`, penyesuaian interface DAO dan `MainApp`; `RuteController` (mengambil alih tugas Verly); README, video demo, pengumpulan | `database/`, `config/`, `dao/jdbc/RuteDAOJdbc.java`, `controller/RuteController.java`, `pom.xml`, `app/MainApp.java` |
 | 2 (Dian) | `ArmadaDAOJdbc` dengan PreparedStatement, lalu memasangnya di `MainApp` | `dao/jdbc/ArmadaDAOJdbc.java`, `app/MainApp.java` |
-| 3 (Verly) | `RuteController`: aksi dibungkus `jalankan()`, pencarian lewat DAO, cek rute ganda, validasi format, pesan ramah | `controller/RuteController.java` |
+| 3 (Verly) | Tidak ada kontribusi pada Checkpoint 3. Tugasnya (`RuteController`: aksi dibungkus `jalankan()`, pencarian lewat DAO, cek rute ganda, validasi format, pesan ramah) dikerjakan Reza | - |
 | 4 (Ariefa) | `ArmadaController` dengan pola yang sama, dan `ArmadaPanel` menjadi JPanel Form NetBeans (`.java` dan `.form`) | `controller/ArmadaController.java`, `view/ArmadaPanel.java`, `view/ArmadaPanel.form` |
 
 ## Deklarasi Penggunaan AI
@@ -86,7 +86,7 @@ Alat: Claude (Anthropic), melalui Claude Code. Keperluan:
 4. Memasang tab Master Armada di `MainApp`, menambahkan atribut `jenisKendaraan` pada `Armada` agar sesuai diagram dan rancangan database, serta menyelaraskan class diagram lapisan dan Gambar 8.2 dengan kode master Armada.
 5. Memeriksa kesesuaian diagram dengan kode dan menguji alur tambah, ubah, hapus, dan cari master Armada.
 
-Checkpoint 3: menyusun skrip SQL, kelas `Database`, `DataAksesException`, `RuteDAOJdbc` dan `ArmadaDAOJdbc`, menyesuaikan interface DAO, serta membantu mengkaji pembagian tugas.
+Checkpoint 3: menyusun skrip SQL, kelas `Database`, `DataAksesException`, `RuteDAOJdbc`, dan `RuteController`, menyesuaikan interface DAO, membantu mengkaji pembagian tugas, serta menguji kode anggota (`ArmadaDAOJdbc`, `ArmadaController`, `ArmadaPanel`) terhadap database MySQL.
 
 Seluruh hasil ditinjau, dijalankan, dan disetujui oleh anggota kelompok sebelum dikumpulkan.
 
