@@ -19,7 +19,11 @@ Tripin adalah aplikasi desktop (Java Swing, FlatLaf, MySQL) untuk agen travel an
 |-----------|-----|--------|
 | 1 | Dokumen kebutuhan, use case, skenario, activity diagram | Selesai |
 | 2 | Proyek Maven, class diagram, struktur paket, halaman master Rute dan Armada dengan DAO di memori | Selesai |
-| 3 | Integrasi GUI dan database MySQL: DAO JDBC, CRUD master Rute dan Armada, video demo | Dikerjakan |
+| 3 | Integrasi GUI dan database MySQL: DAO JDBC, CRUD master Rute dan Armada, video demo | Selesai |
+
+## Video Demo Checkpoint 3
+
+Demo CRUD master Rute dan Armada yang tersimpan di MySQL: [tonton di Google Drive](https://drive.google.com/file/d/1PNn6fz1HJ_8VYbuGAVyaUyjo8lRwWiqD/view?usp=sharing)
 
 ## Cara Menjalankan
 
