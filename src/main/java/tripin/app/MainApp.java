@@ -11,7 +11,7 @@ import tripin.dao.ArmadaDAO;
 import tripin.dao.DataAksesException;
 import tripin.dao.RuteDAO;
 import tripin.dao.jdbc.RuteDAOJdbc;
-import tripin.dao.memori.ArmadaDAOMemori;
+import tripin.dao.jdbc.ArmadaDAOJdbc;
 import tripin.view.ArmadaPanel;
 import tripin.view.RutePanel;
 
@@ -35,9 +35,9 @@ public class MainApp {
         muatAwal(ruteController::muatData, "Rute");
         tab.addTab("Master Rute", rutePanel);
 
-        // Master Armada: view -> controller -> DAO.
-        // TODO (Dian): ganti ArmadaDAOMemori menjadi ArmadaDAOJdbc setelah ArmadaDAOJdbc selesai.
-        ArmadaDAO armadaDao = new ArmadaDAOMemori();
+      // Master Armada: view -> controller -> DAO (MySQL)
+      
+        ArmadaDAO armadaDao = new ArmadaDAOJdbc();
         ArmadaPanel armadaPanel = new ArmadaPanel();
         ArmadaController armadaController = new ArmadaController(armadaDao, armadaPanel);
         muatAwal(armadaController::muatData, "Armada");
