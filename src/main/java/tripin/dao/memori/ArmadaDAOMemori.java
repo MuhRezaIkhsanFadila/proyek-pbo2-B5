@@ -47,6 +47,29 @@ public class ArmadaDAOMemori implements ArmadaDAO {
     }
 
     @Override
+    public Armada cariByNoPolisi(String noPolisi) {
+        String dicari = noPolisi == null ? "" : noPolisi.replaceAll("\\s+", "");
+        for (Armada a : data) {
+            if (a.getNoPolisi().replaceAll("\\s+", "").equalsIgnoreCase(dicari)) {
+                return a;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public List<Armada> cari(String kataKunci) {
+        String k = kataKunci == null ? "" : kataKunci.trim().toLowerCase();
+        List<Armada> hasil = new ArrayList<>();
+        for (Armada a : data) {
+            if (a.getNoPolisi().toLowerCase().contains(k) || a.getJenisKendaraan().toLowerCase().contains(k)) {
+                hasil.add(a);
+            }
+        }
+        return hasil;
+    }
+
+    @Override
     public List<Armada> semua() {
         return new ArrayList<>(data);
     }

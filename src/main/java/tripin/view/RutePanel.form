@@ -27,7 +27,7 @@
       <SubComponents>
         <Component class="javax.swing.JLabel" name="lblCari">
           <Properties>
-            <Property name="text" type="java.lang.String" value="Cari kota:"/>
+            <Property name="text" type="java.lang.String" value="Cari kota (tekan Enter):"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JTextField" name="tfCari">

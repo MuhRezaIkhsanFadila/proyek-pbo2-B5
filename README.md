@@ -2,7 +2,7 @@
 
 Tugas kelompok Praktikum Pemrograman Berbasis Objek 2 — Kelompok B5, Program Studi Teknik Informatika, Fakultas Teknologi Informasi, UNISKA MAB Banjarmasin.
 
-Tripin adalah aplikasi desktop (Java Swing, FlatLaf, MySQL pada tahap akhir) untuk agen travel antarkota di Kalimantan Selatan: pemesanan tiket dengan pemeriksaan kursi, pencatatan pembayaran, pembatalan, dan laporan pendapatan per rute.
+Tripin adalah aplikasi desktop (Java Swing, FlatLaf, MySQL) untuk agen travel antarkota di Kalimantan Selatan: pemesanan tiket dengan pemeriksaan kursi, pencatatan pembayaran, pembatalan, dan laporan pendapatan per rute.
 
 ## Anggota Kelompok
 
@@ -19,16 +19,24 @@ Tripin adalah aplikasi desktop (Java Swing, FlatLaf, MySQL pada tahap akhir) unt
 |-----------|-----|--------|
 | 1 | Dokumen kebutuhan, use case, skenario, activity diagram | Selesai |
 | 2 | Proyek Maven, class diagram, struktur paket, halaman master Rute dan Armada dengan DAO di memori | Selesai |
+| 3 | Integrasi GUI dan database MySQL: DAO JDBC, CRUD master Rute dan Armada, video demo | Dikerjakan |
 
 ## Cara Menjalankan
 
-Prasyarat: JDK 17 atau lebih baru dan Maven 3.9+.
+Prasyarat: JDK 17 atau lebih baru, Maven 3.9+, dan MySQL 8 (Laragon).
+
+1. Aktifkan MySQL di Laragon (Start All).
+2. Buka HeidiSQL, sambungkan ke MySQL, lalu jalankan seluruh isi `database/tripin.sql`. Skrip membuat database `tripin`, semua tabel, dan data contoh (6 rute, 6 armada). Skrip aman dijalankan ulang.
+3. Salin `config.example.properties` menjadi `config.properties` di folder proyek, lalu sesuaikan `db.user` dan `db.password` bila perlu. Berkas `config.properties` berisi kredensial dan tercantum di `.gitignore`, jangan di-commit.
+4. Jalankan aplikasi:
 
 ```
 mvn compile exec:java
 ```
 
-Atau lewat NetBeans: Open Project, pilih folder ini, lalu Run (kelas utama `tripin.app.MainApp`). Data masih disimpan di memori, sehingga hilang saat aplikasi ditutup.
+Atau lewat NetBeans: Open Project, pilih folder ini, lalu Run File pada `tripin.app.MainApp`. Jalankan dari folder proyek agar `config.properties` ditemukan.
+
+Bila MySQL mati atau `config.properties` belum ada, aplikasi tetap terbuka dan menampilkan pesan penyebabnya; setelah MySQL aktif, tekan Enter pada kolom cari untuk memuat ulang.
 
 ## Struktur Proyek
 
@@ -37,13 +45,16 @@ src/main/java/tripin/
   app/          MainApp (titik masuk, memasang FlatLaf dan merangkai view-controller-DAO)
   model/        kelas domain (Rute, Armada, dan lainnya)
   dao/          interface DAO (RuteDAO, ArmadaDAO, ...)
-  dao/memori/   implementasi DAO di memori (tahap ini)
+  dao/jdbc/     implementasi DAO dengan MySQL (PreparedStatement), dipakai aplikasi
+  dao/memori/   implementasi DAO di memori (untuk pengujian)
+  config/       Database (satu-satunya tempat yang membuka koneksi)
   controller/   penghubung view dan DAO, tempat validasi input
   view/         halaman Swing: RutePanel (JPanel Form NetBeans, .java + .form), ArmadaPanel (kode Swing tanpa .form)
+database/       skrip SQL (tripin.sql)
 docs/           dokumen desain (PDF/docx) dan diagram (.drawio dan .png)
 ```
 
-Aturan lapisan: view hanya mengenal controller, controller hanya mengenal interface DAO, dan DAO bekerja pada kelas model. Dengan begitu `dao.memori` dapat diganti `dao.jdbc` pada tahap database tanpa mengubah view dan controller.
+Aturan lapisan: view hanya mengenal controller, controller hanya mengenal interface DAO, dan DAO bekerja pada kelas model. Dengan begitu `dao.memori` dapat diganti `dao.jdbc` tanpa mengubah view dan controller; SQL hanya ada di `dao.jdbc`. Kegagalan database dibungkus `DataAksesException` dan ditampilkan controller sebagai pesan.
 
 ## Pembagian Tugas Checkpoint 2
 
@@ -56,6 +67,15 @@ Aturan lapisan: view hanya mengenal controller, controller hanya mengenal interf
 
 Setiap anggota membuat commit sendiri dari akunnya dengan pesan yang jelas (contoh: `Tambah model Armada`).
 
+## Pembagian Tugas Checkpoint 3
+
+| Anggota | Tugas | Berkas |
+|---------|-------|--------|
+| 1 (Reza) | Fondasi database: skrip SQL, `Database`, `DataAksesException`, `config.example.properties`, `.gitignore`, dependency MySQL, `RuteDAOJdbc`, penyesuaian interface DAO dan `MainApp`; README, video demo, pengumpulan | `database/`, `config/`, `dao/jdbc/RuteDAOJdbc.java`, `pom.xml`, `app/MainApp.java` |
+| 2 (Dian) | `ArmadaDAOJdbc` dengan PreparedStatement, lalu memasangnya di `MainApp` | `dao/jdbc/ArmadaDAOJdbc.java`, `app/MainApp.java` |
+| 3 (Verly) | `RuteController`: aksi dibungkus `jalankan()`, pencarian lewat DAO, cek rute ganda, validasi format, pesan ramah | `controller/RuteController.java` |
+| 4 (Ariefa) | `ArmadaController` dengan pola yang sama, dan `ArmadaPanel` menjadi JPanel Form NetBeans (`.java` dan `.form`) | `controller/ArmadaController.java`, `view/ArmadaPanel.java`, `view/ArmadaPanel.form` |
+
 ## Deklarasi Penggunaan AI
 
 Alat: Claude (Anthropic), melalui Claude Code. Keperluan:
@@ -65,6 +85,8 @@ Alat: Claude (Anthropic), melalui Claude Code. Keperluan:
 3. Membantu mengisi bagian 8 sampai 11 Dokumen Kebutuhan dan Desain.
 4. Memasang tab Master Armada di `MainApp`, menambahkan atribut `jenisKendaraan` pada `Armada` agar sesuai diagram dan rancangan database, serta menyelaraskan class diagram lapisan dan Gambar 8.2 dengan kode master Armada.
 5. Memeriksa kesesuaian diagram dengan kode dan menguji alur tambah, ubah, hapus, dan cari master Armada.
+
+Checkpoint 3: menyusun skrip SQL, kelas `Database`, `DataAksesException`, `RuteDAOJdbc` dan `ArmadaDAOJdbc`, menyesuaikan interface DAO, serta membantu mengkaji pembagian tugas.
 
 Seluruh hasil ditinjau, dijalankan, dan disetujui oleh anggota kelompok sebelum dikumpulkan.
 

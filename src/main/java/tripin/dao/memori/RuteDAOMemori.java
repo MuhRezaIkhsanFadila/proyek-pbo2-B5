@@ -47,6 +47,28 @@ public class RuteDAOMemori implements RuteDAO {
     }
 
     @Override
+    public Rute cariByKota(String kotaAsal, String kotaTujuan) {
+        for (Rute r : data) {
+            if (r.getKotaAsal().equalsIgnoreCase(kotaAsal) && r.getKotaTujuan().equalsIgnoreCase(kotaTujuan)) {
+                return r;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public List<Rute> cari(String kataKunci) {
+        String k = kataKunci == null ? "" : kataKunci.trim().toLowerCase();
+        List<Rute> hasil = new ArrayList<>();
+        for (Rute r : data) {
+            if (r.getKotaAsal().toLowerCase().contains(k) || r.getKotaTujuan().toLowerCase().contains(k)) {
+                hasil.add(r);
+            }
+        }
+        return hasil;
+    }
+
+    @Override
     public List<Rute> semua() {
         return new ArrayList<>(data);
     }

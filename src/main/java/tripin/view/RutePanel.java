@@ -26,9 +26,11 @@ public class RutePanel extends javax.swing.JPanel {
         panelBawah.setBorder(javax.swing.BorderFactory.createTitledBorder("Data Rute"));
         tabel.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         tabel.setRowHeight(24);
-        tfCari.getDocument().addDocumentListener(new SimpleDocListener(() -> {
+        // Pencarian dijalankan dengan menekan Enter, bukan setiap ketikan, agar tidak membuka koneksi
+        // database berulang kali (dan tidak memunculkan pesan galat berulang saat MySQL mati).
+        tfCari.addActionListener(e -> {
             if (controller != null) controller.cari(tfCari.getText());
-        }));
+        });
         tabel.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) isiFormDariBaris(tabel.getSelectedRow());
         });
@@ -76,6 +78,11 @@ public class RutePanel extends javax.swing.JPanel {
         tfKotaAsal.requestFocusInWindow();
     }
 
+    /** Pesan galat (validasi gagal atau kegagalan database) dengan ikon galat. */
+    public void tampilkanKesalahan(String pesan) {
+        JOptionPane.showMessageDialog(this, pesan, "Rute", JOptionPane.ERROR_MESSAGE);
+    }
+
     public void tampilkanPesan(String pesan) {
         JOptionPane.showMessageDialog(this, pesan, "Rute", JOptionPane.INFORMATION_MESSAGE);
     }
@@ -120,7 +127,7 @@ public class RutePanel extends javax.swing.JPanel {
 
         setLayout(new java.awt.BorderLayout());
         panelAtas.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
-        lblCari.setText("Cari kota:");
+        lblCari.setText("Cari kota (tekan Enter):");
         panelAtas.add(lblCari);
 
         tfCari.setColumns(18);
