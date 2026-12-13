@@ -1,223 +1,257 @@
 package tripin.view;
 
-import java.awt.BorderLayout;
-import java.awt.FlowLayout;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
-import java.awt.Insets;
 import java.util.List;
-import javax.swing.BorderFactory;
-import javax.swing.JButton;
-import javax.swing.JComboBox;
-import javax.swing.JLabel;
 import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTable;
-import javax.swing.JTextField;
-import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
+import tripin.controller.ArmadaController;
+import tripin.model.Armada;
 
 /**
- * Halaman Master Armada.
- * Tampilan dibuat langsung dengan Java Swing agar tidak bergantung pada file .form.
- * Integrasi penyimpanan dilakukan melalui Listener setelah ArmadaDAO tersedia.
+ * Halaman master Armada (JPanel Form NetBeans). Bagian tampilan dibuat dengan GUI Builder
+ * (berkas ArmadaPanel.form); logika bisnis ada di ArmadaController.
  */
-public class ArmadaPanel extends JPanel {
+public class ArmadaPanel extends javax.swing.JPanel {
 
-    public interface Listener {
-        void onCari(String kataKunci);
-        void onSimpan(int id, String nomorPolisi, String jenisKendaraan, int jumlahKursi, String status);
-        void onHapus(int id);
-    }
-
-    private Listener listener;
-    private int idTerpilih = 0;
-
-    private final JTextField tfCari = new JTextField(20);
-    private final JTable tabel;
-    private final JTextField tfNomorPolisi = new JTextField(18);
-    private final JTextField tfJenisKendaraan = new JTextField(18);
-    private final JTextField tfJumlahKursi = new JTextField(8);
-    private final JComboBox<String> cbStatus = new JComboBox<>(new String[]{"Pilih status", "Aktif", "Perbaikan"});
-    private final JButton btnBaru = new JButton("Baru");
-    private final JButton btnSimpan = new JButton("Simpan");
-    private final JButton btnHapus = new JButton("Hapus");
+    private ArmadaController controller;
+    private int idTerpilih = 0; // 0 = mode tambah, > 0 = mode ubah
 
     public ArmadaPanel() {
-        setLayout(new BorderLayout(10, 10));
-        setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
+        initComponents();
+        pengaturanTambahan();
+    }
 
-        JPanel panelAtas = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        panelAtas.add(new JLabel("Cari nomor polisi:"));
-        panelAtas.add(tfCari);
-        add(panelAtas, BorderLayout.NORTH);
-
-        tabel = new JTable(new DefaultTableModel(
-                new Object[][]{},
-                new String[]{"ID", "Nomor Polisi", "Jenis Kendaraan", "Jumlah Kursi", "Status"}) {
-            @Override
-            public boolean isCellEditable(int row, int column) {
-                return false;
-            }
-        });
-        tabel.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+    /** Pengaturan yang tidak diatur lewat Design view. */
+    private void pengaturanTambahan() {
+        setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12));
+        panelBawah.setBorder(javax.swing.BorderFactory.createTitledBorder("Data Armada"));
+        tabel.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         tabel.setRowHeight(24);
-        add(new JScrollPane(tabel), BorderLayout.CENTER);
-
-        JPanel panelBawah = new JPanel(new BorderLayout(8, 8));
-        panelBawah.setBorder(BorderFactory.createTitledBorder("Data Armada"));
-
-        JPanel panelIsian = new JPanel(new GridBagLayout());
-        GridBagConstraints c = new GridBagConstraints();
-        c.insets = new Insets(6, 8, 6, 8);
-        c.anchor = GridBagConstraints.WEST;
-        c.fill = GridBagConstraints.HORIZONTAL;
-
-        tambahIsian(panelIsian, c, 0, "Nomor Polisi", tfNomorPolisi);
-        tambahIsian(panelIsian, c, 1, "Jenis Kendaraan", tfJenisKendaraan);
-        tambahIsian(panelIsian, c, 2, "Jumlah Kursi", tfJumlahKursi);
-        tambahIsian(panelIsian, c, 3, "Status", cbStatus);
-        panelBawah.add(panelIsian, BorderLayout.CENTER);
-
-        JPanel panelTombol = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        panelTombol.add(btnBaru);
-        panelTombol.add(btnHapus);
-        panelTombol.add(btnSimpan);
-        panelBawah.add(panelTombol, BorderLayout.SOUTH);
-        add(panelBawah, BorderLayout.SOUTH);
-
-        pasangAksi();
-    }
-
-    private void tambahIsian(JPanel panel, GridBagConstraints c, int baris, String teks, java.awt.Component input) {
-        c.gridx = 0;
-        c.gridy = baris;
-        c.weightx = 0;
-        panel.add(new JLabel(teks + ":"), c);
-        c.gridx = 1;
-        c.weightx = 1;
-        panel.add(input, c);
-    }
-
-    private void pasangAksi() {
-        btnBaru.addActionListener(e -> kosongkanForm());
-
-        btnSimpan.addActionListener(e -> {
-            String nomorPolisi = tfNomorPolisi.getText().trim();
-            String jenisKendaraan = tfJenisKendaraan.getText().trim();
-            String kursiText = tfJumlahKursi.getText().trim();
-            Object statusDipilih = cbStatus.getSelectedItem();
-
-            if (nomorPolisi.isEmpty()) {
-                tampilkanPesan("Nomor polisi wajib diisi.");
-                tfNomorPolisi.requestFocusInWindow();
-                return;
-            }
-            if (jenisKendaraan.isEmpty()) {
-                tampilkanPesan("Jenis kendaraan wajib diisi.");
-                tfJenisKendaraan.requestFocusInWindow();
-                return;
-            }
-            if (kursiText.isEmpty()) {
-                tampilkanPesan("Jumlah kursi wajib diisi.");
-                tfJumlahKursi.requestFocusInWindow();
-                return;
-            }
-
-            int jumlahKursi;
-            try {
-                jumlahKursi = Integer.parseInt(kursiText);
-            } catch (NumberFormatException ex) {
-                tampilkanPesan("Jumlah kursi harus berupa angka.");
-                tfJumlahKursi.requestFocusInWindow();
-                return;
-            }
-            if (jumlahKursi <= 0) {
-                tampilkanPesan("Jumlah kursi harus lebih dari 0.");
-                tfJumlahKursi.requestFocusInWindow();
-                return;
-            }
-            if (statusDipilih == null || "Pilih status".equals(statusDipilih.toString())) {
-                tampilkanPesan("Status wajib dipilih.");
-                cbStatus.requestFocusInWindow();
-                return;
-            }
-            if (listener != null) {
-                listener.onSimpan(idTerpilih, nomorPolisi, jenisKendaraan, jumlahKursi, statusDipilih.toString());
-            } else {
-                tampilkanPesan("Tampilan siap. Menunggu Controller dan DAO Armada untuk menyimpan data.");
-            }
+        // Pencarian dijalankan dengan menekan Enter, bukan setiap ketikan, agar tidak membuka koneksi
+        // database berulang kali (dan tidak memunculkan pesan galat berulang saat MySQL mati).
+        tfCari.addActionListener(e -> {
+            if (controller != null) controller.cari(tfCari.getText());
         });
-
-        btnHapus.addActionListener(e -> {
-            if (idTerpilih == 0) {
-                tampilkanPesan("Pilih data armada pada tabel terlebih dahulu.");
-                return;
-            }
-            int jawab = JOptionPane.showConfirmDialog(this,
-                    "Hapus data armada terpilih?", "Konfirmasi", JOptionPane.YES_NO_OPTION);
-            if (jawab == JOptionPane.YES_OPTION && listener != null) {
-                listener.onHapus(idTerpilih);
-            }
-        });
-
-        tfCari.getDocument().addDocumentListener(new DocumentListener() {
-            private void berubah() {
-                if (listener != null) listener.onCari(tfCari.getText());
-            }
-            @Override public void insertUpdate(DocumentEvent e) { berubah(); }
-            @Override public void removeUpdate(DocumentEvent e) { berubah(); }
-            @Override public void changedUpdate(DocumentEvent e) { berubah(); }
-        });
-
         tabel.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) isiFormDariBaris(tabel.getSelectedRow());
         });
     }
 
-    public void setListener(Listener listener) {
-        this.listener = listener;
+    public void setController(ArmadaController controller) {
+        this.controller = controller;
     }
 
-    /** Data baris: [id, nomorPolisi, jenisKendaraan, jumlahKursi, status]. */
-    public void tampilkanData(List<Object[]> daftar) {
-        DefaultTableModel model = (DefaultTableModel) tabel.getModel();
-        model.setRowCount(0);
-        for (Object[] baris : daftar) model.addRow(baris);
+    public void tampilkanData(List<Armada> daftar) {
+        DefaultTableModel modelTabel = (DefaultTableModel) tabel.getModel();
+        modelTabel.setRowCount(0);
+        for (Armada a : daftar) {
+            modelTabel.addRow(new Object[]{a.getIdArmada(), a.getNoPolisi(), a.getJenisKendaraan(),
+                a.getKapasitasKursi(), a.getStatusArmada()});
+        }
     }
 
-    public void tambahBaris(Object id, String nomorPolisi, String jenisKendaraan, int jumlahKursi, String status) {
-        ((DefaultTableModel) tabel.getModel()).addRow(
-                new Object[]{id, nomorPolisi, jenisKendaraan, jumlahKursi, status});
-    }
-
-    private void isiFormDariBaris(int baris) {
-        if (baris < 0) return;
-        idTerpilih = Integer.parseInt(tabel.getValueAt(baris, 0).toString());
-        tfNomorPolisi.setText(tabel.getValueAt(baris, 1).toString());
-        tfJenisKendaraan.setText(tabel.getValueAt(baris, 2).toString());
-        tfJumlahKursi.setText(tabel.getValueAt(baris, 3).toString());
-        cbStatus.setSelectedItem(tabel.getValueAt(baris, 4).toString());
-    }
-
-    public int getIdTerpilih() {
-        return idTerpilih;
+    /** Membaca isian form. Mengembalikan null (dan menampilkan pesan) bila jumlah kursi bukan angka. */
+    public Armada ambilInput() {
+        try {
+            Armada a = new Armada();
+            a.setIdArmada(idTerpilih);
+            a.setNoPolisi(tfNoPolisi.getText().trim());
+            a.setJenisKendaraan(tfJenis.getText().trim());
+            a.setKapasitasKursi(Integer.parseInt(tfKursi.getText().trim()));
+            // Pilihan pertama ("Pilih status") berarti belum memilih; dicek oleh controller.
+            a.setStatusArmada(cbStatus.getSelectedIndex() <= 0 ? "" : cbStatus.getSelectedItem().toString());
+            return a;
+        } catch (NumberFormatException ex) {
+            tampilkanKesalahan("Jumlah kursi harus berupa angka bulat (contoh: 7).");
+            tfKursi.requestFocusInWindow();
+            return null;
+        }
     }
 
     public void kosongkanForm() {
         idTerpilih = 0;
-        tfNomorPolisi.setText("");
-        tfJenisKendaraan.setText("");
-        tfJumlahKursi.setText("");
+        tfNoPolisi.setText("");
+        tfJenis.setText("");
+        tfKursi.setText("");
         cbStatus.setSelectedIndex(0);
         tabel.clearSelection();
-        tfNomorPolisi.requestFocusInWindow();
+        tfNoPolisi.requestFocusInWindow();
+    }
+
+    /** Pesan galat (validasi gagal atau kegagalan database) dengan ikon galat. */
+    public void tampilkanKesalahan(String pesan) {
+        JOptionPane.showMessageDialog(this, pesan, "Armada", JOptionPane.ERROR_MESSAGE);
     }
 
     public void tampilkanPesan(String pesan) {
-        JOptionPane.showMessageDialog(this, pesan, "Master Armada", JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(this, pesan, "Armada", JOptionPane.INFORMATION_MESSAGE);
     }
+
+    private void isiFormDariBaris(int baris) {
+        if (baris < 0) return;
+        idTerpilih = (Integer) tabel.getModel().getValueAt(baris, 0);
+        Armada a = controller == null ? null : controller.cariById(idTerpilih);
+        if (a == null) return;
+        tfNoPolisi.setText(a.getNoPolisi());
+        tfJenis.setText(a.getJenisKendaraan());
+        tfKursi.setText(String.valueOf(a.getKapasitasKursi()));
+        cbStatus.setSelectedItem(a.getStatusArmada());
+    }
+
+    /** Dibuat oleh GUI Builder: jangan ubah isi blok ini secara manual, ubah lewat Design view. */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        panelAtas = new javax.swing.JPanel();
+        lblCari = new javax.swing.JLabel();
+        tfCari = new javax.swing.JTextField();
+        scrollTabel = new javax.swing.JScrollPane();
+        tabel = new javax.swing.JTable();
+        panelBawah = new javax.swing.JPanel();
+        panelIsian = new javax.swing.JPanel();
+        lblNoPolisi = new javax.swing.JLabel();
+        tfNoPolisi = new javax.swing.JTextField();
+        lblJenis = new javax.swing.JLabel();
+        tfJenis = new javax.swing.JTextField();
+        lblKursi = new javax.swing.JLabel();
+        tfKursi = new javax.swing.JTextField();
+        lblStatus = new javax.swing.JLabel();
+        cbStatus = new javax.swing.JComboBox<>();
+        panelTombol = new javax.swing.JPanel();
+        btnBaru = new javax.swing.JButton();
+        btnHapus = new javax.swing.JButton();
+        btnSimpan = new javax.swing.JButton();
+
+        setLayout(new java.awt.BorderLayout());
+        panelAtas.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+        lblCari.setText("Cari nomor polisi (tekan Enter):");
+        panelAtas.add(lblCari);
+
+        tfCari.setColumns(18);
+        panelAtas.add(tfCari);
+
+        add(panelAtas, java.awt.BorderLayout.NORTH);
+
+        tabel.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "ID", "Nomor Polisi", "Jenis Kendaraan", "Jumlah Kursi", "Status"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+
+        scrollTabel.setViewportView(tabel);
+
+        add(scrollTabel, java.awt.BorderLayout.CENTER);
+
+        panelBawah.setLayout(new java.awt.BorderLayout());
+        panelIsian.setLayout(new java.awt.GridLayout(0, 4, 8, 8));
+        lblNoPolisi.setText("Nomor polisi");
+        panelIsian.add(lblNoPolisi);
+
+        tfNoPolisi.setColumns(16);
+        panelIsian.add(tfNoPolisi);
+
+        lblJenis.setText("Jenis kendaraan");
+        panelIsian.add(lblJenis);
+
+        tfJenis.setColumns(16);
+        panelIsian.add(tfJenis);
+
+        lblKursi.setText("Jumlah kursi");
+        panelIsian.add(lblKursi);
+
+        tfKursi.setColumns(8);
+        panelIsian.add(tfKursi);
+
+        lblStatus.setText("Status");
+        panelIsian.add(lblStatus);
+
+        cbStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Pilih status", "Aktif", "Perbaikan" }));
+        panelIsian.add(cbStatus);
+
+        panelBawah.add(panelIsian, java.awt.BorderLayout.CENTER);
+
+        panelTombol.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
+        btnBaru.setText("Baru");
+        btnBaru.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBaruActionPerformed(evt);
+            }
+        });
+        panelTombol.add(btnBaru);
+
+        btnHapus.setText("Hapus");
+        btnHapus.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnHapusActionPerformed(evt);
+            }
+        });
+        panelTombol.add(btnHapus);
+
+        btnSimpan.setText("Simpan");
+        btnSimpan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSimpanActionPerformed(evt);
+            }
+        });
+        panelTombol.add(btnSimpan);
+
+        panelBawah.add(panelTombol, java.awt.BorderLayout.SOUTH);
+
+        add(panelBawah, java.awt.BorderLayout.SOUTH);
+
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void btnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSimpanActionPerformed
+        Armada a = ambilInput();
+        if (a != null) {
+            controller.simpan(a);
+        }
+    }//GEN-LAST:event_btnSimpanActionPerformed
+
+    private void btnBaruActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBaruActionPerformed
+        kosongkanForm();
+    }//GEN-LAST:event_btnBaruActionPerformed
+
+    private void btnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHapusActionPerformed
+        if (idTerpilih == 0) {
+            tampilkanPesan("Pilih armada pada tabel terlebih dahulu.");
+        } else if (javax.swing.JOptionPane.showConfirmDialog(this, "Hapus armada terpilih?", "Konfirmasi",
+                javax.swing.JOptionPane.YES_NO_OPTION) == javax.swing.JOptionPane.YES_OPTION) {
+            controller.hapus(idTerpilih);
+        }
+    }//GEN-LAST:event_btnHapusActionPerformed
+
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBaru;
+    private javax.swing.JButton btnHapus;
+    private javax.swing.JButton btnSimpan;
+    private javax.swing.JComboBox<String> cbStatus;
+    private javax.swing.JLabel lblCari;
+    private javax.swing.JLabel lblJenis;
+    private javax.swing.JLabel lblKursi;
+    private javax.swing.JLabel lblNoPolisi;
+    private javax.swing.JLabel lblStatus;
+    private javax.swing.JPanel panelAtas;
+    private javax.swing.JPanel panelBawah;
+    private javax.swing.JPanel panelIsian;
+    private javax.swing.JPanel panelTombol;
+    private javax.swing.JScrollPane scrollTabel;
+    private javax.swing.JTable tabel;
+    private javax.swing.JTextField tfCari;
+    private javax.swing.JTextField tfJenis;
+    private javax.swing.JTextField tfKursi;
+    private javax.swing.JTextField tfNoPolisi;
+    // End of variables declaration//GEN-END:variables
 }
