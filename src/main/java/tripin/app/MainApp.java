@@ -14,6 +14,10 @@ import tripin.dao.jdbc.RuteDAOJdbc;
 import tripin.dao.jdbc.ArmadaDAOJdbc;
 import tripin.view.ArmadaPanel;
 import tripin.view.RutePanel;
+import tripin.controller.LaporanController;
+import tripin.dao.LaporanDAO;
+import tripin.dao.jdbc.LaporanDAOJdbc;
+import tripin.view.LaporanPanel;
 
 /**
  * Titik masuk aplikasi: memasang FlatLaf, lalu merangkai view, controller, dan DAO.
@@ -42,6 +46,13 @@ public class MainApp {
         ArmadaController armadaController = new ArmadaController(armadaDao, armadaPanel);
         muatAwal(armadaController::muatData, "Armada");
         tab.addTab("Master Armada", armadaPanel);
+        // Laporan Pemesanan: view -> controller -> DAO (MySQL)
+        LaporanDAO laporanDao = new LaporanDAOJdbc();
+        LaporanPanel laporanPanel = new LaporanPanel();
+        LaporanController laporanController =
+        new LaporanController(laporanDao, laporanPanel);
+
+         tab.addTab("Laporan", laporanPanel);
 
         JFrame frame = new JFrame("Tripin - Pemesanan Tiket Travel (MySQL)");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
