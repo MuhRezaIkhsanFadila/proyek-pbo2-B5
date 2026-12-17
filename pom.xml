@@ -16,6 +16,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <flatlaf.version>3.5.4</flatlaf.version>
         <mysql.version>8.4.0</mysql.version>
+        <junit.version>5.11.4</junit.version>
         <main.class>tripin.app.MainApp</main.class>
     </properties>
 
@@ -30,10 +31,23 @@
             <artifactId>mysql-connector-j</artifactId>
             <version>${mysql.version}</version>
         </dependency>
+        <!-- Unit test: mvn test -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
         <plugins>
+            <!-- Menjalankan unit test JUnit 5: mvn test -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+            </plugin>
             <!-- Menjalankan aplikasi: mvn compile exec:java -->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
