@@ -20,6 +20,7 @@ Tripin adalah aplikasi desktop (Java Swing, FlatLaf, MySQL) untuk agen travel an
 | 1 | Dokumen kebutuhan, use case, skenario, activity diagram | Selesai |
 | 2 | Proyek Maven, class diagram, struktur paket, halaman master Rute dan Armada dengan DAO di memori | Selesai |
 | 3 | Integrasi GUI dan database MySQL: DAO JDBC, CRUD master Rute dan Armada, video demo | Selesai |
+| 4 | Transaksi pemesanan lewat service, unit test, laporan, uji kegunaan | Dalam pengerjaan |
 
 ## Video Demo Checkpoint 3
 
@@ -30,12 +31,18 @@ Demo CRUD master Rute dan Armada yang tersimpan di MySQL: [tonton di Google Driv
 Prasyarat: JDK 17 atau lebih baru, Maven 3.9+, dan MySQL 8 (Laragon).
 
 1. Aktifkan MySQL di Laragon (Start All).
-2. Buka HeidiSQL, sambungkan ke MySQL, lalu jalankan seluruh isi `database/tripin.sql`. Skrip membuat database `tripin`, semua tabel, dan data contoh (6 rute, 6 armada). Skrip aman dijalankan ulang.
+2. Buka HeidiSQL, sambungkan ke MySQL, lalu jalankan seluruh isi `database/tripin.sql`. Skrip membuat database `tripin`, semua tabel, dan data contoh (6 rute, 6 armada). Skrip dapat dijalankan ulang, tetapi semua data lama di database `tripin` dihapus dan diganti data contoh. Tanggal jadwal contoh selalu besok dan lusa sejak skrip dijalankan; jalankan ulang bila daftar jadwal di tab Pesan Tiket kosong.
 3. Salin `config.example.properties` menjadi `config.properties` di folder proyek, lalu sesuaikan `db.user` dan `db.password` bila perlu. Berkas `config.properties` berisi kredensial dan tercantum di `.gitignore`, jangan di-commit.
 4. Jalankan aplikasi:
 
 ```
 mvn compile exec:java
+```
+
+Menjalankan unit test (tidak memerlukan MySQL):
+
+```
+mvn test
 ```
 
 Atau lewat NetBeans: Open Project, pilih folder ini, lalu Run File pada `tripin.app.MainApp`. Jalankan dari folder proyek agar `config.properties` ditemukan.
@@ -52,13 +59,15 @@ src/main/java/tripin/
   dao/jdbc/     implementasi DAO dengan MySQL (PreparedStatement), dipakai aplikasi
   dao/memori/   implementasi DAO di memori (untuk pengujian)
   config/       Database (satu-satunya tempat yang membuka koneksi)
-  controller/   penghubung view dan DAO, tempat validasi input
-  view/         halaman Swing: RutePanel dan ArmadaPanel (JPanel Form NetBeans, .java + .form)
+  service/      aturan pemesanan tiket dan transaksi JDBC (commit/rollback)
+  controller/   penghubung view dengan DAO atau service, tempat validasi input
+  view/         halaman Swing: RutePanel, ArmadaPanel, PemesananPanel (.java + .form), dan LaporanPanel
+src/test/java/  unit test JUnit 5 (PemesananServiceTest)
 database/       skrip SQL (tripin.sql)
 docs/           dokumen desain (PDF/docx) dan diagram (.drawio dan .png)
 ```
 
-Aturan lapisan: view hanya mengenal controller, controller hanya mengenal interface DAO, dan DAO bekerja pada kelas model. Dengan begitu `dao.memori` dapat diganti `dao.jdbc` tanpa mengubah view dan controller; SQL hanya ada di `dao.jdbc`. Kegagalan database dibungkus `DataAksesException` dan ditampilkan controller sebagai pesan.
+Aturan lapisan: view hanya mengenal controller, controller mengenal interface DAO atau service, dan DAO bekerja pada kelas model. Dengan begitu `dao.memori` dapat diganti `dao.jdbc` tanpa mengubah view dan controller; SQL hanya ada di `dao.jdbc`. Kegagalan database dibungkus `DataAksesException` dan ditampilkan controller sebagai pesan.
 
 ## Pembagian Tugas Checkpoint 2
 
@@ -80,6 +89,17 @@ Setiap anggota membuat commit sendiri dari akunnya dengan pesan yang jelas (cont
 | 3 (Verly) | Tidak ada kontribusi pada Checkpoint 3. Tugasnya (`RuteController`: aksi dibungkus `jalankan()`, pencarian lewat DAO, cek rute ganda, validasi format, pesan ramah) dikerjakan Reza | - |
 | 4 (Ariefa) | `ArmadaController` dengan pola yang sama, dan `ArmadaPanel` menjadi JPanel Form NetBeans (`.java` dan `.form`) | `controller/ArmadaController.java`, `view/ArmadaPanel.java`, `view/ArmadaPanel.form` |
 
+## Pembagian Tugas Checkpoint 4
+
+| Anggota | Tugas | Berkas | Status |
+|---------|-------|--------|--------|
+| 1 (Reza) | Transaksi pemesanan lewat service beserta DAO dan modelnya, 8 unit test, memasang tab Pesan Tiket di `MainApp`, tanggal jadwal contoh, README | `service/`, `dao/jdbc/PemesananDAOJdbc.java`, `dao/jdbc/JadwalDAOJdbc.java`, `dao/jdbc/PelangganDAOJdbc.java`, `PemesananServiceTest.java`, `app/MainApp.java`, `database/tripin.sql` | Selesai |
+| 1 (Reza) | PDF laporan uji kegunaan, pengumpulan | - | Belum |
+| 2 (Dian) | Laporan daftar pemesanan dengan filter tanggal dan status pembayaran | `dao/LaporanDAO.java`, `dao/jdbc/LaporanDAOJdbc.java`, `model/LaporanPemesanan.java`, `controller/LaporanController.java`, `view/LaporanPanel.java` | Selesai |
+| 2 (Dian) | Ekspor CSV atau cetak laporan | - | Belum |
+| 3 (Verly) | Laporan ringkasan pendapatan per rute | - | Belum |
+| 4 (Ariefa) | Halaman dan controller Pesan Tiket | `view/PemesananPanel.java`, `view/PemesananPanel.form`, `controller/PemesananController.java` | Selesai |
+
 ## Deklarasi Penggunaan AI
 
 Alat: Claude (Anthropic), melalui Claude Code. Keperluan:
@@ -91,6 +111,8 @@ Alat: Claude (Anthropic), melalui Claude Code. Keperluan:
 5. Memeriksa kesesuaian diagram dengan kode dan menguji alur tambah, ubah, hapus, dan cari master Armada.
 
 Checkpoint 3: menyusun skrip SQL, kelas `Database`, `DataAksesException`, `RuteDAOJdbc`, dan `RuteController`, menyesuaikan interface DAO, membantu mengkaji pembagian tugas, serta menguji kode anggota (`ArmadaDAOJdbc`, `ArmadaController`, `ArmadaPanel`) terhadap database MySQL.
+
+Checkpoint 4: menyusun `PemesananService` beserta DAO, model, dan unit test-nya; memasang tab Pesan Tiket di `MainApp`; mengubah tanggal jadwal contoh di `tripin.sql`; menyusun draf cadangan layar Pesan Tiket dan laporan; menyusun kerangka laporan, naskah moderator, dan lembar observasi uji kegunaan; menguji alur pemesanan terhadap MySQL; serta menyusun README.
 
 Seluruh hasil ditinjau, dijalankan, dan disetujui oleh anggota kelompok sebelum dikumpulkan.
 

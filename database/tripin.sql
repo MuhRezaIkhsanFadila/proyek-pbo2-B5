@@ -165,11 +165,13 @@ INSERT INTO sopir (nama_sopir, no_telepon, no_sim) VALUES
 
 -- Jadwal memakai rute 1 sampai 3 dan armada 1, 2, 4: rute dan armada tersebut tidak dapat dihapus
 -- (dipakai untuk memperlihatkan pesan penolakan foreign key pada video demo).
+-- Tanggal berangkat dihitung dari hari skrip dijalankan (besok dan lusa), karena jadwal yang sudah
+-- lewat tidak dapat dipesan. Jalankan ulang skrip ini bila jadwal contoh sudah lewat.
 INSERT INTO jadwal (id_rute, id_armada, id_sopir, tanggal_berangkat, waktu_berangkat, status_jadwal) VALUES
-    (1, 1, 1, '2026-12-20', '07:00:00', 'Terjadwal'),
-    (2, 2, 2, '2026-12-20', '09:00:00', 'Terjadwal'),
-    (3, 4, 3, '2026-12-21', '08:00:00', 'Terjadwal'),
-    (1, 2, 4, '2026-12-21', '13:00:00', 'Terjadwal');
+    (1, 1, 1, CURDATE() + INTERVAL 1 DAY, '07:00:00', 'Terjadwal'),
+    (2, 2, 2, CURDATE() + INTERVAL 1 DAY, '09:00:00', 'Terjadwal'),
+    (3, 4, 3, CURDATE() + INTERVAL 2 DAY, '08:00:00', 'Terjadwal'),
+    (1, 2, 4, CURDATE() + INTERVAL 2 DAY, '13:00:00', 'Terjadwal');
 
 INSERT INTO pemesanan (kode_pemesanan, id_pelanggan, id_jadwal, id_petugas, tanggal_pemesanan, total_bayar, status_pembayaran) VALUES
     ('TRP-20261213-001', 1, 1, 2, '2026-12-13', 80000.00, 'Lunas'),

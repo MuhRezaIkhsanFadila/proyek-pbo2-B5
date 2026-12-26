@@ -6,13 +6,21 @@ import javax.swing.JOptionPane;
 import javax.swing.JTabbedPane;
 import javax.swing.SwingUtilities;
 import tripin.controller.ArmadaController;
+import tripin.controller.PemesananController;
 import tripin.controller.RuteController;
 import tripin.dao.ArmadaDAO;
 import tripin.dao.DataAksesException;
+import tripin.dao.JadwalDAO;
+import tripin.dao.PelangganDAO;
 import tripin.dao.RuteDAO;
 import tripin.dao.jdbc.RuteDAOJdbc;
 import tripin.dao.jdbc.ArmadaDAOJdbc;
+import tripin.dao.jdbc.JadwalDAOJdbc;
+import tripin.dao.jdbc.PelangganDAOJdbc;
+import tripin.dao.jdbc.PemesananDAOJdbc;
+import tripin.service.PemesananService;
 import tripin.view.ArmadaPanel;
+import tripin.view.PemesananPanel;
 import tripin.view.RutePanel;
 import tripin.controller.LaporanController;
 import tripin.dao.LaporanDAO;
@@ -24,6 +32,9 @@ import tripin.view.LaporanPanel;
  * Berpindah dari memori ke MySQL cukup dengan mengganti baris pembuatan DAO.
  */
 public class MainApp {
+    /** Aplikasi belum memiliki login, jadi pemesanan dicatat atas nama Petugas Loket dari data contoh. */
+    private static final int ID_PETUGAS_BAWAAN = 2;
+
     public static void main(String[] args) {
         FlatLightLaf.setup();
         SwingUtilities.invokeLater(MainApp::tampilkan);
@@ -46,6 +57,18 @@ public class MainApp {
         ArmadaController armadaController = new ArmadaController(armadaDao, armadaPanel);
         muatAwal(armadaController::muatData, "Armada");
         tab.addTab("Master Armada", armadaPanel);
+
+        // Pesan Tiket: view -> controller -> service (transaksi) -> DAO (MySQL)
+        JadwalDAO jadwalDao = new JadwalDAOJdbc();
+        PelangganDAO pelangganDao = new PelangganDAOJdbc();
+        PemesananService pemesananService =
+                new PemesananService(new PemesananDAOJdbc(), jadwalDao, pelangganDao);
+        PemesananPanel pemesananPanel = new PemesananPanel();
+        PemesananController pemesananController = new PemesananController(
+                pemesananService, jadwalDao, pelangganDao, pemesananPanel, ID_PETUGAS_BAWAAN);
+        muatAwal(pemesananController::muatData, "Pemesanan");
+        tab.addTab("Pesan Tiket", pemesananPanel);
+
         // Laporan Pemesanan: view -> controller -> DAO (MySQL)
         LaporanDAO laporanDao = new LaporanDAOJdbc();
         LaporanPanel laporanPanel = new LaporanPanel();
