@@ -7,6 +7,7 @@ import javax.swing.JTabbedPane;
 import javax.swing.SwingUtilities;
 import tripin.controller.ArmadaController;
 import tripin.controller.PemesananController;
+import tripin.controller.PendapatanController;
 import tripin.controller.RuteController;
 import tripin.dao.ArmadaDAO;
 import tripin.dao.DataAksesException;
@@ -21,6 +22,7 @@ import tripin.dao.jdbc.PemesananDAOJdbc;
 import tripin.service.PemesananService;
 import tripin.view.ArmadaPanel;
 import tripin.view.PemesananPanel;
+import tripin.view.PendapatanPanel;
 import tripin.view.RutePanel;
 import tripin.controller.LaporanController;
 import tripin.dao.LaporanDAO;
@@ -76,6 +78,11 @@ public class MainApp {
         new LaporanController(laporanDao, laporanPanel);
 
          tab.addTab("Laporan", laporanPanel);
+
+        // Laporan Pendapatan per rute (ringkasan GROUP BY): view -> controller -> DAO (MySQL)
+        PendapatanPanel pendapatanPanel = new PendapatanPanel();
+        new PendapatanController(laporanDao, pendapatanPanel);
+        tab.addTab("Laporan Pendapatan", pendapatanPanel);
 
         JFrame frame = new JFrame("Tripin - Pemesanan Tiket Travel (MySQL)");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

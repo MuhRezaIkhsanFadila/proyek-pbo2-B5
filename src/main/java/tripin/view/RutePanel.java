@@ -14,6 +14,7 @@ public class RutePanel extends javax.swing.JPanel {
 
     private RuteController controller;
     private int idTerpilih = 0; // 0 = mode tambah, > 0 = mode ubah
+    private String petunjukAwal;
 
     public RutePanel() {
         initComponents();
@@ -26,6 +27,8 @@ public class RutePanel extends javax.swing.JPanel {
         panelBawah.setBorder(javax.swing.BorderFactory.createTitledBorder("Data Rute"));
         tabel.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         tabel.setRowHeight(24);
+        petunjukAwal = lblPetunjuk.getText();
+        lblPetunjuk.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 8, 0));
         // Pencarian dijalankan dengan menekan Enter, bukan setiap ketikan, agar tidak membuka koneksi
         // database berulang kali (dan tidak memunculkan pesan galat berulang saat MySQL mati).
         tfCari.addActionListener(e -> {
@@ -58,13 +61,22 @@ public class RutePanel extends javax.swing.JPanel {
             r.setKotaAsal(tfKotaAsal.getText().trim());
             r.setKotaTujuan(tfKotaTujuan.getText().trim());
             r.setJarakKm(Double.parseDouble(tfJarak.getText().trim().replace(',', '.')));
-            r.setHargaTiket(Double.parseDouble(tfHarga.getText().trim().replace(',', '.')));
+            r.setHargaTiket(bacaHarga(tfHarga.getText()));
             r.setStatusAktif(cbAktif.isSelected());
             return r;
         } catch (NumberFormatException ex) {
             tampilkanPesan("Jarak dan harga tiket harus berupa angka.");
             return null;
         }
+    }
+
+    /** Harga boleh ditulis dengan titik ribuan: "200.000" dibaca 200000, bukan 200. */
+    static double bacaHarga(String teks) {
+        String t = teks.trim();
+        if (t.matches("\\d{1,3}(\\.\\d{3})+(,\\d+)?")) {
+            t = t.replace(".", "");
+        }
+        return Double.parseDouble(t.replace(',', '.'));
     }
 
     public void kosongkanForm() {
@@ -75,6 +87,7 @@ public class RutePanel extends javax.swing.JPanel {
         tfHarga.setText("");
         cbAktif.setSelected(true);
         tabel.clearSelection();
+        lblPetunjuk.setText(petunjukAwal);
         tfKotaAsal.requestFocusInWindow();
     }
 
@@ -97,6 +110,8 @@ public class RutePanel extends javax.swing.JPanel {
         tfJarak.setText(String.valueOf(r.getJarakKm()));
         tfHarga.setText(String.valueOf((long) r.getHargaTiket()));
         cbAktif.setSelected(r.isStatusAktif());
+        lblPetunjuk.setText("Mengubah rute " + r.getKotaAsal() + " - " + r.getKotaTujuan()
+                + ": ubah isiannya, lalu klik Simpan. Klik Baru untuk batal.");
     }
 
     /** Dibuat oleh GUI Builder: jangan ubah isi blok ini secara manual, ubah lewat Design view. */
@@ -110,6 +125,7 @@ public class RutePanel extends javax.swing.JPanel {
         scrollTabel = new javax.swing.JScrollPane();
         tabel = new javax.swing.JTable();
         panelBawah = new javax.swing.JPanel();
+        lblPetunjuk = new javax.swing.JLabel();
         panelIsian = new javax.swing.JPanel();
         lblKotaAsal = new javax.swing.JLabel();
         tfKotaAsal = new javax.swing.JTextField();
@@ -157,6 +173,9 @@ public class RutePanel extends javax.swing.JPanel {
         add(scrollTabel, java.awt.BorderLayout.CENTER);
 
         panelBawah.setLayout(new java.awt.BorderLayout());
+        lblPetunjuk.setText("Rute baru: isi semua kolom, lalu klik Simpan. Untuk mengubah atau menghapus, klik barisnya di tabel.");
+        panelBawah.add(lblPetunjuk, java.awt.BorderLayout.NORTH);
+
         panelIsian.setLayout(new java.awt.GridLayout(0, 4, 8, 8));
         lblKotaAsal.setText("Kota asal");
         panelIsian.add(lblKotaAsal);
@@ -250,6 +269,7 @@ public class RutePanel extends javax.swing.JPanel {
     private javax.swing.JLabel lblJarak;
     private javax.swing.JLabel lblKotaAsal;
     private javax.swing.JLabel lblKotaTujuan;
+    private javax.swing.JLabel lblPetunjuk;
     private javax.swing.JPanel panelAtas;
     private javax.swing.JPanel panelBawah;
     private javax.swing.JPanel panelIsian;

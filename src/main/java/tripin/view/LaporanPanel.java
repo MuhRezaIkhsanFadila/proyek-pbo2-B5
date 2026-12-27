@@ -190,6 +190,10 @@ public class LaporanPanel extends javax.swing.JPanel {
         }
     }
 
+    public void tampilkanInfo(String pesan) {
+        JOptionPane.showMessageDialog(this, pesan, "Laporan", JOptionPane.INFORMATION_MESSAGE);
+    }
+
     public void tampilkanKesalahan(String pesan) {
         JOptionPane.showMessageDialog(this, pesan, "Laporan", JOptionPane.ERROR_MESSAGE);
     }

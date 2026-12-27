@@ -14,6 +14,7 @@ public class ArmadaPanel extends javax.swing.JPanel {
 
     private ArmadaController controller;
     private int idTerpilih = 0; // 0 = mode tambah, > 0 = mode ubah
+    private String petunjukAwal;
 
     public ArmadaPanel() {
         initComponents();
@@ -26,6 +27,8 @@ public class ArmadaPanel extends javax.swing.JPanel {
         panelBawah.setBorder(javax.swing.BorderFactory.createTitledBorder("Data Armada"));
         tabel.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         tabel.setRowHeight(24);
+        petunjukAwal = lblPetunjuk.getText();
+        lblPetunjuk.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 8, 0));
         // Pencarian dijalankan dengan menekan Enter, bukan setiap ketikan, agar tidak membuka koneksi
         // database berulang kali (dan tidak memunculkan pesan galat berulang saat MySQL mati).
         tfCari.addActionListener(e -> {
@@ -74,6 +77,7 @@ public class ArmadaPanel extends javax.swing.JPanel {
         tfKursi.setText("");
         cbStatus.setSelectedIndex(0);
         tabel.clearSelection();
+        lblPetunjuk.setText(petunjukAwal);
         tfNoPolisi.requestFocusInWindow();
     }
 
@@ -95,6 +99,8 @@ public class ArmadaPanel extends javax.swing.JPanel {
         tfJenis.setText(a.getJenisKendaraan());
         tfKursi.setText(String.valueOf(a.getKapasitasKursi()));
         cbStatus.setSelectedItem(a.getStatusArmada());
+        lblPetunjuk.setText("Mengubah armada " + a.getNoPolisi()
+                + ": ubah isian atau statusnya, lalu klik Simpan. Klik Baru untuk batal.");
     }
 
     /** Dibuat oleh GUI Builder: jangan ubah isi blok ini secara manual, ubah lewat Design view. */
@@ -108,6 +114,7 @@ public class ArmadaPanel extends javax.swing.JPanel {
         scrollTabel = new javax.swing.JScrollPane();
         tabel = new javax.swing.JTable();
         panelBawah = new javax.swing.JPanel();
+        lblPetunjuk = new javax.swing.JLabel();
         panelIsian = new javax.swing.JPanel();
         lblNoPolisi = new javax.swing.JLabel();
         tfNoPolisi = new javax.swing.JTextField();
@@ -154,6 +161,9 @@ public class ArmadaPanel extends javax.swing.JPanel {
         add(scrollTabel, java.awt.BorderLayout.CENTER);
 
         panelBawah.setLayout(new java.awt.BorderLayout());
+        lblPetunjuk.setText("Untuk mengubah atau menghapus, klik baris armada di tabel. Armada baru: isi semua kolom, lalu klik Simpan.");
+        panelBawah.add(lblPetunjuk, java.awt.BorderLayout.NORTH);
+
         panelIsian.setLayout(new java.awt.GridLayout(0, 4, 8, 8));
         lblNoPolisi.setText("Nomor polisi");
         panelIsian.add(lblNoPolisi);
@@ -243,6 +253,7 @@ public class ArmadaPanel extends javax.swing.JPanel {
     private javax.swing.JLabel lblKursi;
     private javax.swing.JLabel lblNoPolisi;
     private javax.swing.JLabel lblStatus;
+    private javax.swing.JLabel lblPetunjuk;
     private javax.swing.JPanel panelAtas;
     private javax.swing.JPanel panelBawah;
     private javax.swing.JPanel panelIsian;

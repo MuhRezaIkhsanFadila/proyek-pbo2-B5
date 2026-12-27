@@ -16,6 +16,8 @@ import tripin.config.Database;
 import tripin.dao.DataAksesException;
 import tripin.dao.LaporanDAO;
 import tripin.model.LaporanPemesanan;
+import tripin.model.LaporanPendapatan;
+import tripin.model.Pemesanan;
 
 /** Implementasi LaporanDAO dengan MySQL. Seluruh SQL laporan berada di kelas ini. */
 public class LaporanDAOJdbc implements LaporanDAO {
@@ -56,6 +58,42 @@ public class LaporanDAOJdbc implements LaporanDAO {
             }
         } catch (SQLException e) {
             throw new DataAksesException("Laporan pemesanan gagal dibaca.", e);
+        }
+    }
+
+    @Override
+    public List<LaporanPendapatan> laporanPendapatan(LocalDate dari, LocalDate sampai) {
+        // Kursi dihitung dulu per pemesanan (subquery k) agar total_bayar tidak terjumlah berulang per kursi.
+        String sql = "SELECT r.kota_asal, r.kota_tujuan, COUNT(p.id_pemesanan) AS jumlah_pemesanan, "
+                + "COALESCE(SUM(k.jumlah), 0) AS jumlah_kursi, SUM(p.total_bayar) AS total_pendapatan "
+                + "FROM pemesanan p "
+                + "JOIN jadwal j ON j.id_jadwal = p.id_jadwal "
+                + "JOIN rute r ON r.id_rute = j.id_rute "
+                + "LEFT JOIN (SELECT id_pemesanan, COUNT(*) AS jumlah FROM detail_pemesanan "
+                + "GROUP BY id_pemesanan) k ON k.id_pemesanan = p.id_pemesanan "
+                + "WHERE p.tanggal_pemesanan BETWEEN ? AND ? "
+                + "AND p.status_pembayaran = ? AND p.status_pemesanan = ? "
+                + "GROUP BY r.id_rute, r.kota_asal, r.kota_tujuan "
+                + "ORDER BY total_pendapatan DESC, r.kota_asal, r.kota_tujuan";
+        try (Connection conn = Database.buka();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setDate(1, Date.valueOf(dari));
+            ps.setDate(2, Date.valueOf(sampai));
+            ps.setString(3, Pemesanan.BAYAR_LUNAS);
+            ps.setString(4, Pemesanan.STATUS_AKTIF);
+            try (ResultSet rs = ps.executeQuery()) {
+                List<LaporanPendapatan> hasil = new ArrayList<>();
+                while (rs.next()) {
+                    hasil.add(new LaporanPendapatan(
+                            rs.getString("kota_asal") + " - " + rs.getString("kota_tujuan"),
+                            rs.getInt("jumlah_pemesanan"),
+                            rs.getInt("jumlah_kursi"),
+                            rs.getDouble("total_pendapatan")));
+                }
+                return hasil;
+            }
+        } catch (SQLException e) {
+            throw new DataAksesException("Laporan pendapatan gagal dibaca.", e);
         }
     }
 

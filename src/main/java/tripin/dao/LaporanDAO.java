@@ -7,6 +7,7 @@ package tripin.dao;
 import java.time.LocalDate;
 import java.util.List;
 import tripin.model.LaporanPemesanan;
+import tripin.model.LaporanPendapatan;
 
 /** Kontrak pembacaan data laporan. Implementasi: dao.jdbc (MySQL). */
 public interface LaporanDAO {
@@ -19,4 +20,10 @@ public interface LaporanDAO {
      * @param statusPembayaran "Lunas", "Belum Lunas", atau "Semua" (null juga berarti semua)
      */
     List<LaporanPemesanan> laporanPemesanan(LocalDate dari, LocalDate sampai, String statusPembayaran);
+
+    /**
+     * Ringkasan pendapatan per rute pada rentang tanggal pemesanan (kedua ujung ikut dihitung),
+     * diurutkan dari pendapatan terbesar. Hanya pemesanan Lunas dan Aktif yang dihitung.
+     */
+    List<LaporanPendapatan> laporanPendapatan(LocalDate dari, LocalDate sampai);
 }

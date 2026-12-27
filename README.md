@@ -61,8 +61,9 @@ src/main/java/tripin/
   config/       Database (satu-satunya tempat yang membuka koneksi)
   service/      aturan pemesanan tiket dan transaksi JDBC (commit/rollback)
   controller/   penghubung view dengan DAO atau service, tempat validasi input
-  view/         halaman Swing: RutePanel, ArmadaPanel, PemesananPanel (.java + .form), dan LaporanPanel
-src/test/java/  unit test JUnit 5 (PemesananServiceTest)
+  view/         halaman Swing: RutePanel, ArmadaPanel, PemesananPanel, LaporanPanel, PendapatanPanel (.java + .form)
+  util/         EksporCsv
+src/test/java/  unit test JUnit 5 (pemesanan, ekspor CSV, pembacaan harga)
 database/       skrip SQL (tripin.sql)
 docs/           dokumen desain (PDF/docx) dan diagram (.drawio dan .png)
 ```
@@ -93,11 +94,12 @@ Setiap anggota membuat commit sendiri dari akunnya dengan pesan yang jelas (cont
 
 | Anggota | Tugas | Berkas | Status |
 |---------|-------|--------|--------|
-| 1 (Reza) | Transaksi pemesanan lewat service beserta DAO dan modelnya, 8 unit test, memasang tab Pesan Tiket di `MainApp`, tanggal jadwal contoh, README | `service/`, `dao/jdbc/PemesananDAOJdbc.java`, `dao/jdbc/JadwalDAOJdbc.java`, `dao/jdbc/PelangganDAOJdbc.java`, `PemesananServiceTest.java`, `app/MainApp.java`, `database/tripin.sql` | Selesai |
+| 1 (Reza) | Transaksi pemesanan lewat service beserta DAO dan modelnya, 11 unit test, memasang tab Pesan Tiket di `MainApp`, tanggal jadwal contoh, README | `service/`, `dao/jdbc/PemesananDAOJdbc.java`, `dao/jdbc/JadwalDAOJdbc.java`, `dao/jdbc/PelangganDAOJdbc.java`, `src/test/`, `app/MainApp.java`, `database/tripin.sql` | Selesai |
 | 1 (Reza) | PDF laporan uji kegunaan, pengumpulan | - | Belum |
 | 2 (Dian) | Laporan daftar pemesanan dengan filter tanggal dan status pembayaran | `dao/LaporanDAO.java`, `dao/jdbc/LaporanDAOJdbc.java`, `model/LaporanPemesanan.java`, `controller/LaporanController.java`, `view/LaporanPanel.java` | Selesai |
-| 2 (Dian) | Ekspor CSV atau cetak laporan | - | Belum |
-| 3 (Verly) | Laporan ringkasan pendapatan per rute | - | Belum |
+| 2 (Dian) | Ekspor CSV, `LaporanPanel` menjadi JPanel Form | `util/EksporCsv.java`, `view/LaporanPanel.java`, `view/LaporanPanel.form` | Selesai |
+| 1 (Reza) | Laporan ringkasan pendapatan per rute (GROUP BY), perbaikan temuan uji kegunaan T-01 dan T-02, pemisah titik koma pada CSV, pesan laporan kosong, harga dengan titik ribuan | `model/LaporanPendapatan.java`, `controller/PendapatanController.java`, `view/PendapatanPanel.java`, `view/PendapatanPanel.form`, `dao/LaporanDAO.java`, `dao/jdbc/LaporanDAOJdbc.java`, `view/RutePanel.java`, `view/ArmadaPanel.java` | Selesai |
+| 3 (Verly) | Belum ada commit pada Checkpoint 4 | - | - |
 | 4 (Ariefa) | Halaman dan controller Pesan Tiket | `view/PemesananPanel.java`, `view/PemesananPanel.form`, `controller/PemesananController.java` | Selesai |
 
 ## Deklarasi Penggunaan AI
@@ -112,7 +114,7 @@ Alat: Claude (Anthropic), melalui Claude Code. Keperluan:
 
 Checkpoint 3: menyusun skrip SQL, kelas `Database`, `DataAksesException`, `RuteDAOJdbc`, dan `RuteController`, menyesuaikan interface DAO, membantu mengkaji pembagian tugas, serta menguji kode anggota (`ArmadaDAOJdbc`, `ArmadaController`, `ArmadaPanel`) terhadap database MySQL.
 
-Checkpoint 4: menyusun `PemesananService` beserta DAO, model, dan unit test-nya; memasang tab Pesan Tiket di `MainApp`; mengubah tanggal jadwal contoh di `tripin.sql`; menyusun draf cadangan layar Pesan Tiket dan laporan; menyusun kerangka laporan, naskah moderator, dan lembar observasi uji kegunaan; menguji alur pemesanan terhadap MySQL; serta menyusun README.
+Checkpoint 4: menyusun `PemesananService` beserta DAO, model, dan unit test-nya; memasang tab Pesan Tiket di `MainApp`; mengubah tanggal jadwal contoh di `tripin.sql`; menyusun draf cadangan layar Pesan Tiket dan laporan; menyusun kerangka laporan, naskah moderator, dan lembar observasi uji kegunaan; menyusun laporan pendapatan per rute; memperbaiki temuan uji kegunaan pada halaman Rute dan Armada; membetulkan pemisah CSV; menguji aplikasi terhadap MySQL dan mengambil tangkapan layarnya; menyusun naskah laporan uji kegunaan, termasuk data simulasi yang ditandai pada laporan; serta menyusun README.
 
 Seluruh hasil ditinjau, dijalankan, dan disetujui oleh anggota kelompok sebelum dikumpulkan.
 

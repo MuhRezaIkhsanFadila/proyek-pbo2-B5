@@ -6,8 +6,10 @@
 package tripin.controller;
 
 import java.time.LocalDate;
+import java.util.List;
 import tripin.dao.DataAksesException;
 import tripin.dao.LaporanDAO;
+import tripin.model.LaporanPemesanan;
 import tripin.view.LaporanPanel;
 
 /** Penghubung LaporanPanel dan LaporanDAO. */
@@ -35,7 +37,11 @@ public class LaporanController {
         }
 
         try {
-            view.tampilkanData(dao.laporanPemesanan(dari, sampai, statusPembayaran));
+            List<LaporanPemesanan> hasil = dao.laporanPemesanan(dari, sampai, statusPembayaran);
+            view.tampilkanData(hasil);
+            if (hasil.isEmpty()) {
+                view.tampilkanInfo("Tidak ada pemesanan pada periode dan status tersebut.");
+            }
         } catch (DataAksesException e) {
             view.tampilkanKesalahan(e.getMessage());
         }
