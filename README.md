@@ -95,7 +95,7 @@ Setiap anggota membuat commit sendiri dari akunnya dengan pesan yang jelas (cont
 | Anggota | Tugas | Berkas | Status |
 |---------|-------|--------|--------|
 | 1 (Reza) | Transaksi pemesanan lewat service beserta DAO dan modelnya, 11 unit test, memasang tab Pesan Tiket di `MainApp`, tanggal jadwal contoh, README | `service/`, `dao/jdbc/PemesananDAOJdbc.java`, `dao/jdbc/JadwalDAOJdbc.java`, `dao/jdbc/PelangganDAOJdbc.java`, `src/test/`, `app/MainApp.java`, `database/tripin.sql` | Selesai |
-| 1 (Reza) | PDF laporan uji kegunaan, pengumpulan | - | Belum |
+| 1 (Reza) | PDF laporan uji kegunaan, pengumpulan | - | selesai|
 | 2 (Dian) | Laporan daftar pemesanan dengan filter tanggal dan status pembayaran | `dao/LaporanDAO.java`, `dao/jdbc/LaporanDAOJdbc.java`, `model/LaporanPemesanan.java`, `controller/LaporanController.java`, `view/LaporanPanel.java` | Selesai |
 | 2 (Dian) | Ekspor CSV, `LaporanPanel` menjadi JPanel Form | `util/EksporCsv.java`, `view/LaporanPanel.java`, `view/LaporanPanel.form` | Selesai |
 | 1 (Reza) | Laporan ringkasan pendapatan per rute (GROUP BY), perbaikan temuan uji kegunaan T-01 dan T-02, pemisah titik koma pada CSV, pesan laporan kosong, harga dengan titik ribuan | `model/LaporanPendapatan.java`, `controller/PendapatanController.java`, `view/PendapatanPanel.java`, `view/PendapatanPanel.form`, `dao/LaporanDAO.java`, `dao/jdbc/LaporanDAOJdbc.java`, `view/RutePanel.java`, `view/ArmadaPanel.java` | Selesai |
@@ -114,7 +114,7 @@ Alat: Claude (Anthropic), melalui Claude Code. Keperluan:
 
 Checkpoint 3: menyusun skrip SQL, kelas `Database`, `DataAksesException`, `RuteDAOJdbc`, dan `RuteController`, menyesuaikan interface DAO, membantu mengkaji pembagian tugas, serta menguji kode anggota (`ArmadaDAOJdbc`, `ArmadaController`, `ArmadaPanel`) terhadap database MySQL.
 
-Checkpoint 4: menyusun `PemesananService` beserta DAO, model, dan unit test-nya; memasang tab Pesan Tiket di `MainApp`; mengubah tanggal jadwal contoh di `tripin.sql`; menyusun draf cadangan layar Pesan Tiket dan laporan; menyusun kerangka laporan, naskah moderator, dan lembar observasi uji kegunaan; menyusun laporan pendapatan per rute; memperbaiki temuan uji kegunaan pada halaman Rute dan Armada; membetulkan pemisah CSV; menguji aplikasi terhadap MySQL dan mengambil tangkapan layarnya; menyusun naskah laporan uji kegunaan, termasuk data simulasi yang ditandai pada laporan; serta menyusun README.
+Checkpoint 4: menyusun `PemesananService` beserta DAO, model, dan unit test-nya; memasang tab Pesan Tiket di `MainApp`; mengubah tanggal jadwal contoh di `tripin.sql`; menyusun draf cadangan layar Pesan Tiket dan laporan; menyusun kerangka laporan, naskah moderator, dan lembar observasi uji kegunaan; menyusun laporan pendapatan per rute; memperbaiki temuan uji kegunaan pada halaman Rute dan Armada; membetulkan pemisah CSV; menguji aplikasi terhadap MySQL dan mengambil tangkapan layarnya; menyusun naskah laporan uji kegunaan,  serta menyusun README.
 
 Seluruh hasil ditinjau, dijalankan, dan disetujui oleh anggota kelompok sebelum dikumpulkan.
 
